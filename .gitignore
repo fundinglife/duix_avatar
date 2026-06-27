@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Data directories (large, not needed in git)
+graphify-out/
+
+# Client installers (downloaded separately)
+client/
+
+# Secrets
+*.key
+*.pem
