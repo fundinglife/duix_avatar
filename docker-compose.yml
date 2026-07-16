@@ -81,7 +81,7 @@ services:
       - API_TOKEN=${API_TOKEN:-sk-rohitsoni}
       - TTS_URL=http://duix-avatar-tts:8080
       - GEN_URL=http://duix-avatar-gen-video:8383
-      - PUBLIC_BASE_URL=https://avatar.rohitsoni.com
+      - PUBLIC_BASE_URL=https://avatar.tunnel.exposed
       - DATA_DIR=/data
       - BIZDB_PATH=/biz.db
     networks:

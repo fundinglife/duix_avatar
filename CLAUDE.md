@@ -64,7 +64,7 @@ Credentials and UID/GID mapping live in [.env](.env) (NAS_USER, NAS_PASS, PUID, 
 
 ## API wrapper (avatar_api)
 
-[avatar_api/](avatar_api/) is a FastAPI service that wraps the Duix stack as a public HTTP API at `https://avatar.rohitsoni.com`, built locally from [avatar_api/Dockerfile](avatar_api/Dockerfile) and run as the `avatar-api` service on host port `18280` â†’ container `8000`.
+[avatar_api/](avatar_api/) is a FastAPI service that wraps the Duix stack as a public HTTP API at `https://avatar.tunnel.exposed`, built locally from [avatar_api/Dockerfile](avatar_api/Dockerfile) and run as the `avatar-api` service on host port `18280` â†’ container `8000`.
 
 Key endpoints:
 
@@ -81,7 +81,7 @@ Concurrency: FIFO queue, **1 GPU job at a time** â€” the container is a pro
 Tunnel registration (Cloudflare):
 
 ```bash
-cd c:/_projects_/live/infrastructure/tunnel_manager && ./register.sh avatar.rohitsoni.com 18280 --restart
+cd c:/_projects_/live/infrastructure/tunnel_manager && ./register.sh avatar.tunnel.exposed 18280 --restart
 ```
 
 Known gotcha: gen-video's `/easy/query` **deletes the task from memory after returning a terminal status**, so the worker caches the result on first sight and falls back to file-existence checks on subsequent polls.

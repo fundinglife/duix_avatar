@@ -34,8 +34,8 @@ Async response (`202 Accepted`):
 {
   "code": "e1b8...",
   "status": "queued",
-  "video_url": "https://avatar.rohitsoni.com/v1/videos/e1b8....mp4",
-  "status_url": "https://avatar.rohitsoni.com/v1/jobs/e1b8..."
+  "video_url": "https://avatar.tunnel.exposed/v1/videos/e1b8....mp4",
+  "status_url": "https://avatar.tunnel.exposed/v1/jobs/e1b8..."
 }
 ```
 
@@ -45,7 +45,7 @@ Sync success (`200 OK`) - the request blocks until rendering completes:
 {
   "code": "e1b8...",
   "status": "success",
-  "video_url": "https://avatar.rohitsoni.com/v1/videos/e1b8....mp4",
+  "video_url": "https://avatar.tunnel.exposed/v1/videos/e1b8....mp4",
   "duration_s": 42.7
 }
 ```
@@ -59,7 +59,7 @@ Sync timeout (`504 Gateway Timeout`) - the job keeps running; poll `status_url`.
 | `API_TOKEN`       | `sk-rohitsoni`                       | Bearer token for auth                                        |
 | `TTS_URL`         | `http://duix-avatar-tts:8080`        | Base URL of the TTS container                                |
 | `GEN_URL`         | `http://duix-avatar-gen-video:8383`  | Base URL of the gen-video container                          |
-| `PUBLIC_BASE_URL` | `https://avatar.rohitsoni.com`       | Used to build `video_url` / `status_url` in responses        |
+| `PUBLIC_BASE_URL` | `https://avatar.tunnel.exposed`       | Used to build `video_url` / `status_url` in responses        |
 | `DATA_DIR`        | `/data`                              | Where `d:/duix_avatar_data` is mounted in this container     |
 | `BIZDB_PATH`      | `/biz.db`                            | Where `biz.db` is mounted (read-only)                        |
 | `JOB_DB_PATH`     | `/app/state/jobs.sqlite`             | Local sqlite for job state                                   |
@@ -84,7 +84,7 @@ docker run --rm \
 Async:
 
 ```bash
-curl -X POST https://avatar.rohitsoni.com/v1/generate \
+curl -X POST https://avatar.tunnel.exposed/v1/generate \
   -H "Authorization: Bearer sk-rohitsoni" \
   -H "Content-Type: application/json" \
   -d '{"avatar": "Mae", "text": "Hello from the API"}'
@@ -93,7 +93,7 @@ curl -X POST https://avatar.rohitsoni.com/v1/generate \
 Sync (wait up to 10 min):
 
 ```bash
-curl -X POST "https://avatar.rohitsoni.com/v1/generate?wait=true&timeout=600" \
+curl -X POST "https://avatar.tunnel.exposed/v1/generate?wait=true&timeout=600" \
   -H "Authorization: Bearer sk-rohitsoni" \
   -H "Content-Type: application/json" \
   -d '{"avatar": "Mae", "text": "Hello"}'
@@ -102,14 +102,14 @@ curl -X POST "https://avatar.rohitsoni.com/v1/generate?wait=true&timeout=600" \
 Poll status:
 
 ```bash
-curl https://avatar.rohitsoni.com/v1/jobs/<code> \
+curl https://avatar.tunnel.exposed/v1/jobs/<code> \
   -H "Authorization: Bearer sk-rohitsoni"
 ```
 
 Download:
 
 ```bash
-curl -O https://avatar.rohitsoni.com/v1/videos/<code>.mp4
+curl -O https://avatar.tunnel.exposed/v1/videos/<code>.mp4
 ```
 
 ## Tests
